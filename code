@@ -1,0 +1,59 @@
+void setup() {
+  pinMode(2, OUTPUT); // r forward
+  pinMode(3, OUTPUT); // l back
+  pinMode(4, OUTPUT); // l forward
+  pinMode(1, OUTPUT); // r back
+  pinMode(5, OUTPUT); // ENA
+  pinMode(6, OUTPUT); // ENB
+}
+
+void loop() {
+  forward();
+  delay(1000);
+  stop();
+  delay(1000);
+  backward();
+  delay(1000);
+  stop();
+  delay(1000);
+  left();
+  delay(1000);
+  stop();
+  delay(1000);
+}
+
+void forward(){
+  digitalWrite(4, HIGH);
+  digitalWrite(3, LOW);
+  analogWrite(5, 120); // Left motor speed
+
+  digitalWrite(2, HIGH);
+  digitalWrite(1, LOW);
+  analogWrite(6, 120); // Right motor speed
+}
+
+void backward()
+{
+    digitalWrite(4, HIGH);
+  digitalWrite(3, LOW);
+  analogWrite(5, 120); // Left motor speed
+
+  digitalWrite(1, HIGH);
+  digitalWrite(2, LOW);
+  analogWrite(6, 120); // Right motor speed
+}
+
+void left(){
+    digitalWrite(4, HIGH);
+  digitalWrite(3, LOW);
+  analogWrite(5, 120); // Left motor speed
+
+  digitalWrite(2, LOW);
+  digitalWrite(1, HIGH);
+  analogWrite(6, 120); // Right motor speed
+}
+
+void stop(){
+  analogWrite(5, 0);
+  analogWrite(6, 0);
+}
